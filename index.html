@@ -9,6 +9,7 @@
     <link rel="canonical" href="https://loukmanyacin7-glitch.github.io/taskflow/" />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -19,9 +20,6 @@
     <meta property="og:description" content="Organisez vos tâches, vos projets et votre journée avec TaskFlow." />
     <meta property="og:url" content="https://loukmanyacin7-glitch.github.io/taskflow/" />
     <title>TaskFlow - Vos projets en mouvement</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=display" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -87,6 +85,7 @@
         <button class="icon-button" type="button" aria-label="Notifications">
           <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg>
         </button>
+        <button class="install-app" id="install-app" type="button">Installer</button>
         <button class="new-task" id="new-task" type="button"><span>+</span> Nouvelle tâche</button>
       </header>
 
@@ -130,11 +129,12 @@
             </div>
             <button class="filter-button" id="filter-button" type="button">
               <svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
-              Filtrer
+              Toutes
             </button>
           </div>
           <div class="task-list" id="task-list"></div>
         </section>
+        <footer class="app-footer"><a href="privacy.html">Confidentialité</a><span>TaskFlow — vos projets en mouvement</span></footer>
       </div>
     </main>
 
@@ -227,6 +227,23 @@
           </article>
         </div>
         <p class="payment-note">Les paiements sont en attente de configuration avec Stripe.</p>
+      </div>
+    </dialog>
+
+    <dialog id="install-dialog">
+      <div class="install-content">
+        <div class="dialog-heading">
+          <h2>Installer TaskFlow</h2>
+          <button type="button" class="install-close" aria-label="Fermer">×</button>
+        </div>
+        <p>Ajoutez TaskFlow à votre écran d'accueil pour l'ouvrir comme une application.</p>
+        <h3>Android avec Chrome</h3>
+        <p>Ouvrez le menu ⋮, puis choisissez <strong>Installer l'application</strong> ou <strong>Ajouter à l'écran d'accueil</strong>.</p>
+        <h3>iPhone ou iPad</h3>
+        <p>Dans Safari, touchez <strong>Partager</strong>, puis <strong>Sur l'écran d'accueil</strong>.</p>
+        <h3>Ordinateur</h3>
+        <p>Dans Chrome ou Edge, utilisez l'icône d'installation dans la barre d'adresse.</p>
+        <p class="payment-note">L'installation nécessite que le site soit servi en HTTPS.</p>
       </div>
     </dialog>
 

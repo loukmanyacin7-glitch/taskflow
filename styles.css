@@ -106,6 +106,8 @@ button { cursor: pointer; }
 .icon-button { width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: #738096; display: grid; place-items: center; }
 .new-task { height: 42px; border: 0; border-radius: 10px; background: var(--primary); color: white; padding: 0 16px; display: flex; align-items: center; gap: 8px; font-weight: 700; box-shadow: 0 8px 20px rgba(91,124,250,.22); }
 .new-task span { font-size: 20px; line-height: 1; }
+.install-app { height: 40px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: var(--primary); padding: 0 13px; font-weight: 700; }
+.install-app[hidden] { display: none; }
 
 .content { max-width: 1180px; margin: 0 auto; padding: 42px 38px 60px; }
 .welcome { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
@@ -147,6 +149,8 @@ button { cursor: pointer; }
 .priority.low { color: #658b77; background: #edf8f2; }
 .task-menu { border: 0; background: transparent; color: #aab2bf; font-size: 18px; }
 .empty { min-height: 180px; display: grid; place-items: center; text-align: center; color: var(--muted); }
+.app-footer { display: flex; justify-content: space-between; padding: 16px 4px; color: var(--muted); font-size: 11px; }
+.app-footer a { color: inherit; }
 
 dialog { width: min(480px, calc(100% - 32px)); border: 0; border-radius: 16px; padding: 0; color: var(--text); box-shadow: 0 24px 70px rgba(31,42,68,.22); }
 dialog::backdrop { background: rgba(36,44,61,.35); backdrop-filter: blur(3px); }
@@ -184,6 +188,9 @@ body.dark .search kbd { background: var(--surface-2); }
 .plan-button { width: 100%; height: 42px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: #667287; font-weight: 700; }
 .plan-button.primary { border: 0; background: var(--primary); color: white; }
 .payment-note { margin: 16px 0 0; text-align: center; color: var(--muted); font-size: 12px; }
+.install-content { padding: 24px; }
+.install-content p { color: var(--muted); line-height: 1.6; font-size: 14px; }
+.install-content h3 { margin: 20px 0 4px; font-size: 14px; }
 
 @media (max-width: 850px) {
   .sidebar { transform: translateX(-100%); transition: transform .25s ease; box-shadow: 12px 0 30px rgba(38,52,80,.12); }
@@ -207,6 +214,8 @@ body.dark .search kbd { background: var(--surface-2); }
   .new-task { width: 42px; padding: 0; justify-content: center; }
   .new-task span { font-size: 22px; }
   .new-task { font-size: 0; }
+  .install-app { width: 40px; padding: 0; font-size: 0; }
+  .install-app::before { content: "↓"; font-size: 20px; }
   .welcome h1 { font-size: 22px; }
   .progress-ring { width: 52px; height: 52px; }
   .task { grid-template-columns: 28px minmax(0,1fr) auto; }

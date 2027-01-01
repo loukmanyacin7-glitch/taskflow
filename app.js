@@ -5,7 +5,11 @@ const colors = [
 ];
 
 const today = new Date();
-const isoToday = today.toISOString().slice(0, 10);
+const isoToday = [
+  today.getFullYear(),
+  String(today.getMonth() + 1).padStart(2, "0"),
+  String(today.getDate()).padStart(2, "0")
+].join("-");
 
 let projects = JSON.parse(localStorage.getItem("taskflow-projects")) || colors;
 let tasks = JSON.parse(localStorage.getItem("taskflow-tasks")) || [
@@ -16,7 +20,9 @@ let tasks = JSON.parse(localStorage.getItem("taskflow-tasks")) || [
 ];
 
 let currentView = "overview";
+let currentProject = null;
 let searchValue = "";
+let taskFilter = "all";
 
 const taskList = document.querySelector("#task-list");
 const taskDialog = document.querySelector("#task-dialog");
@@ -35,23 +41,22 @@ function projectStyle(name) {
 function renderProjects() {
   const list = document.querySelector("#project-list");
   list.innerHTML = projects.map(project => `
-    <button class="project-link" type="button" data-project="${project.name}">
+    <button class="project-link ${currentProject === project.name ? "active" : ""}" type="button" data-project="${escapeHtml(project.name)}">
       <span class="project-dot" style="--dot:${project.dot}"></span>
-      <span>${project.name}</span>
+      <span>${escapeHtml(project.name)}</span>
     </button>
   `).join("");
 
   document.querySelector("#project-select").innerHTML =
-    projects.map(project => `<option value="${project.name}">${project.name}</option>`).join("");
+    projects.map(project => `<option value="${escapeHtml(project.name)}">${escapeHtml(project.name)}</option>`).join("");
 
   document.querySelectorAll(".project-link").forEach(button => {
     button.addEventListener("click", () => {
       currentView = "project";
+      currentProject = button.dataset.project;
       document.querySelectorAll(".nav-item").forEach(item => item.classList.remove("active"));
-      document.querySelectorAll(".project-link").forEach(item => item.classList.remove("active"));
-      button.classList.add("active");
-      document.querySelector("#page-title").textContent = button.dataset.project;
-      document.querySelector("#list-title").textContent = button.dataset.project;
+      document.querySelector("#page-title").textContent = currentProject;
+      document.querySelector("#list-title").textContent = currentProject;
       render();
     });
   });
@@ -60,10 +65,9 @@ function renderProjects() {
 function filteredTasks() {
   let result = [...tasks];
   if (currentView === "today") result = result.filter(task => task.date === isoToday);
-  if (currentView === "project") {
-    const active = document.querySelector(".project-link.active");
-    if (active) result = result.filter(task => task.project === active.dataset.project);
-  }
+  if (currentView === "project" && currentProject) result = result.filter(task => task.project === currentProject);
+  if (taskFilter === "pending") result = result.filter(task => !task.completed);
+  if (taskFilter === "completed") result = result.filter(task => task.completed);
   if (searchValue) {
     result = result.filter(task => task.title.toLowerCase().includes(searchValue));
   }
@@ -157,7 +161,6 @@ document.querySelector("#new-task").addEventListener("click", () => {
 taskDialog.querySelector(".dialog-close").addEventListener("click", () => taskDialog.close());
 taskDialog.querySelector(".cancel-button").addEventListener("click", () => taskDialog.close());
 taskDialog.querySelector("#task-form").addEventListener("submit", event => {
-  event.preventEvent?.();
   event.preventDefault();
   const form = new FormData(event.currentTarget);
   tasks.unshift({
@@ -181,6 +184,10 @@ projectDialog.querySelector("#project-form").addEventListener("submit", event =>
   event.preventDefault();
   const name = new FormData(event.currentTarget).get("name").trim();
   if (!name) return;
+  if (projects.some(project => project.name.toLocaleLowerCase() === name.toLocaleLowerCase())) {
+    alert("Un projet porte déjà ce nom.");
+    return;
+  }
   const palette = [
     ["#86a0ff", "#edf1ff", "#6682ed"],
     ["#efad79", "#fff1e7", "#ca7f4c"],
@@ -208,8 +215,8 @@ pricingDialog.querySelectorAll(".plan-button").forEach(button => {
 document.querySelectorAll(".nav-item[data-view]").forEach(button => {
   button.addEventListener("click", () => {
     currentView = button.dataset.view;
+    currentProject = null;
     document.querySelectorAll(".nav-item").forEach(item => item.classList.remove("active"));
-    document.querySelectorAll(".project-link").forEach(item => item.classList.remove("active"));
     button.classList.add("active");
     document.querySelector("#page-title").textContent =
       currentView === "today" ? "Aujourd'hui" : currentView === "projects" ? "Mes projets" : "Bonjour, Loukmane";
@@ -222,17 +229,15 @@ document.querySelectorAll(".nav-item[data-view]").forEach(button => {
 });
 
 document.querySelector("#search").addEventListener("input", event => {
-  searchValue = event.target.value.trim().toLower();
+  searchValue = event.target.value.trim().toLocaleLowerCase();
   renderTasks();
 });
 
 document.querySelector("#filter-button").addEventListener("click", () => {
-  tasks.sort((a, b) => {
-    const rank = { high: 0, medium: 1, low: 2 };
-    return rank[a.priority] - rank[b.priority];
-  });
-  save();
-  render();
+  taskFilter = taskFilter === "all" ? "pending" : taskFilter === "pending" ? "completed" : "all";
+  document.querySelector("#filter-button").lastChild.textContent =
+    taskFilter === "all" ? "Toutes" : taskFilter === "pending" ? "En cours" : "Terminées";
+  renderTasks();
 });
 
 document.querySelector("#theme-toggle").addEventListener("click", () => {
@@ -245,7 +250,7 @@ document.querySelector(".mobile-menu").addEventListener("click", () => {
 });
 
 document.addEventListener("keydown", event => {
-  if ((event.metaKey || event.ctrlKey) && event.key.toLower() === "k") {
+  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
     event.preventDefault();
     document.querySelector("#search").focus();
   }
@@ -254,8 +259,38 @@ document.addEventListener("keydown", event => {
 if (localStorage.getItem("taskflow-theme") === "dark") document.body.classList.add("dark");
 render();
 
+if (new URLSearchParams(window.location.search).get("action") === "new-task") {
+  document.querySelector("#new-task").click();
+}
+
+let installPrompt = null;
+const installDialog = document.querySelector("#install-dialog");
+const installButton = document.querySelector("#install-app");
+installButton.addEventListener("click", async () => {
+  if (!installPrompt) {
+    installDialog.showModal();
+    return;
+  }
+  installPrompt.prompt();
+  await installPrompt.userChoice;
+  installPrompt = null;
+  installButton.hidden = true;
+});
+installDialog.querySelector(".install-close").addEventListener("click", () => installDialog.close());
+window.addEventListener("beforeinstallprompt", event => {
+  event.preventDefault();
+  installPrompt = event;
+  installButton.hidden = false;
+});
+window.addEventListener("appinstalled", () => {
+  installPrompt = null;
+  installButton.hidden = true;
+});
+
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
+    navigator.serviceWorker.register("./sw.js").catch(error => {
+      console.error("TaskFlow: impossible d'activer le mode hors ligne.", error);
+    });
   });
 }
