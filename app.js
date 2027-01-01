@@ -253,3 +253,9 @@ document.addEventListener("keydown", event => {
 
 if (localStorage.getItem("taskflow-theme") === "dark") document.body.classList.add("dark");
 render();
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}

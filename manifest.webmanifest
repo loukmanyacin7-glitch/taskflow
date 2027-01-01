@@ -1,0 +1,20 @@
+{
+  "name": "TaskFlow",
+  "short_name": "TaskFlow",
+  "description": "Organisez vos tâches, vos projets et votre journée.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#5b7cfa",
+  "lang": "fr",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
