@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f7fb" />
+    <meta name="description" content="TaskFlow est un gestionnaire de tâches simple pour organiser vos projets, priorités et journées." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://loukmanyacin7-glitch.github.io/taskflow/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content="TaskFlow" />
+    <meta property="og:title" content="TaskFlow - Vos projets en mouvement" />
+    <meta property="og:description" content="Organisez vos tâches, vos projets et votre journée avec TaskFlow." />
+    <meta property="og:url" content="https://loukmanyacin7-glitch.github.io/taskflow/" />
+    <title>TaskFlow - Vos projets en mouvement</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=display" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="TaskFlow accueil">
+        <span class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+        <span>TaskFlow</span>
+      </a>
+
+      <nav class="nav" aria-label="Navigation principale">
+        <button class="nav-item active" type="button" data-view="overview">
+          <svg viewBox="0 0 24 24"><path d="M4 13h6V4H4v9Zm0 7h6v-4H4v4Zm10 0h6v-9h-6v9Zm0-16v4h6V4h-6Z"/></svg>
+          <span>Vue d'ensemble</span>
+        </button>
+        <button class="nav-item" type="button" data-view="today">
+          <svg viewBox="0 0 24 24"><path d="M7 2v3M17 2v3M3.5 9h17M5 4h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/></svg>
+          <span>Aujourd'hui</span>
+          <b id="today-count">0</b>
+        </button>
+        <button class="nav-item" type="button" data-view="projects">
+          <svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg>
+          <span>Projets</span>
+        </button>
+        <button class="nav-item" type="button" id="open-pricing">
+          <svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <span>Abonnement</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-section">
+        <div class="section-title">
+          <span>Mes projets</span>
+          <button id="add-project" type="button" aria-label="Ajouter un projet">+</button>
+        </div>
+        <div id="project-list"></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="nav-item" type="button" id="theme-toggle">
+          <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.5-.04-1-.12-1.5A7 7 0 0 1 12 3Z"/></svg>
+          <span>Thème sombre</span>
+        </button>
+        <div class="profile">
+          <div class="avatar">LM</div>
+          <div><strong>Loukmane</strong><small>Mon espace</small></div>
+          <button type="button" aria-label="Paramètres">•••</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" type="button" aria-label="Ouvrir le menu">
+          <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="search">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
+          <input id="search" type="search" placeholder="Rechercher une tâche..." />
+          <kbd>⌘ K</kbd>
+        </div>
+        <button class="icon-button" type="button" aria-label="Notifications">
+          <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg>
+        </button>
+        <button class="new-task" id="new-task" type="button"><span>+</span> Nouvelle tâche</button>
+      </header>
+
+      <div class="content">
+        <div class="welcome">
+          <div>
+            <p class="eyebrow" id="date-label"></p>
+            <h1 id="page-title">Bonjour, Loukmane</h1>
+          </div>
+          <div class="progress-ring" id="progress-ring">
+            <span id="progress-value">0%</span>
+          </div>
+        </div>
+
+        <section class="stats" aria-label="Statistiques">
+          <article class="stat-card blue">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </div>
+            <div><strong id="completed-stat">0</strong><span>Tâches terminées</span></div>
+          </article>
+          <article class="stat-card amber">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </div>
+            <div><strong id="pending-stat">0</strong><span>En cours</span></div>
+          </article>
+          <article class="stat-card purple">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20V7"/></svg>
+            </div>
+            <div><strong id="project-stat">0</strong><span>Projets actifs</span></div>
+          </article>
+        </section>
+
+        <section class="board">
+          <div class="section-heading">
+            <div>
+              <h2 id="list-title">Mes tâches</h2>
+              <p id="list-subtitle">Organisez votre journée</p>
+            </div>
+            <button class="filter-button" id="filter-button" type="button">
+              <svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+              Filtrer
+            </button>
+          </div>
+          <div class="task-list" id="task-list"></div>
+        </section>
+      </div>
+    </main>
+
+    <dialog id="task-dialog">
+      <form id="task-form" method="dialog">
+        <div class="dialog-heading">
+          <h2>Nouvelle tâche</h2>
+          <button type="button" class="dialog-close" aria-label="Fermer">×</button>
+        </div>
+        <label>Titre de la tâche<input name="title" required placeholder="Que souhaitez-vous accomplir ?" /></label>
+        <div class="form-row">
+          <label>Projet
+            <select name="project" id="project-select"></select>
+          </label>
+          <label>Date
+            <input name="date" type="date" required />
+          </label>
+        </div>
+        <label>Priorité
+          <select name="priority">
+            <option value="low">Basse</option>
+            <option value="medium" selected>Moyenne</option>
+            <option value="high">Élevée</option>
+          </select>
+        </label>
+        <div class="dialog-actions">
+          <button type="button" class="cancel-button">Annuler</button>
+          <button type="submit" class="save-button">Créer la tâche</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="project-dialog">
+      <form id="project-form" method="dialog">
+        <div class="dialog-heading">
+          <h2>Nouveau projet</h2>
+          <button type="button" class="project-close" aria-label="Fermer">×</button>
+        </div>
+        <label>Nom du projet<input name="name" required placeholder="Ex. Lancement de mon site" /></label>
+        <div class="dialog-actions">
+          <button type="button" class="project-cancel">Annuler</button>
+          <button type="submit" class="save-button">Créer le projet</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="pricing-dialog">
+      <div class="pricing">
+        <div class="pricing-heading">
+          <div>
+            <p class="eyebrow">Abonnements TaskFlow</p>
+            <h2>Choisissez votre forfait</h2>
+          </div>
+          <button type="button" class="pricing-close" aria-label="Fermer">×</button>
+        </div>
+        <div class="plan-grid">
+          <article class="plan">
+            <span class="plan-name">Gratuit</span>
+            <strong>0 €<small>/mois</small></strong>
+            <p>Pour organiser votre travail personnel.</p>
+            <ul>
+              <li>5 projets</li>
+              <li>100 tâches</li>
+              <li>Tâches de base</li>
+            </ul>
+            <button type="button" class="plan-button" data-plan="Gratuit">Plan actuel</button>
+          </article>
+          <article class="plan featured">
+            <span class="popular">Populaire</span>
+            <span class="plan-name">Pro</span>
+            <strong>9 €<small>/mois</small></strong>
+            <p>Pour les professionnels indépendants.</p>
+            <ul>
+              <li>Projets illimités</li>
+              <li>Tâches illimitées</li>
+              <li>Statistiques avancées</li>
+            </ul>
+            <button type="button" class="plan-button primary" data-plan="Pro">Choisir Pro</button>
+          </article>
+          <article class="plan">
+            <span class="plan-name">Business</span>
+            <strong>29 €<small>/mois</small></strong>
+            <p>Pour les équipes qui veulent collaborer.</p>
+            <ul>
+              <li>Jusqu'à 10 membres</li>
+              <li>Projets partagés</li>
+              <li>Support prioritaire</li>
+            </ul>
+            <button type="button" class="plan-button" data-plan="Business">Choisir Business</button>
+          </article>
+        </div>
+        <p class="payment-note">Les paiements sont en attente de configuration avec Stripe.</p>
+      </div>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>

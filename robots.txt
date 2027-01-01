@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://loukmanyacin7-glitch.github.io/taskflow/sitemap.xml
